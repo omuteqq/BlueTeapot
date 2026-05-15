@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Teapot — Tea & Herb Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', 'Helvetica Neue', sans-serif;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg:   1.25rem;
+  --text-xl:   2rem;
+
+  --space-1:0.25rem;--space-2:0.5rem;--space-3:0.75rem;--space-4:1rem;
+  --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;
+  --space-12:3rem;--space-16:4rem;
+
+  /* Blue Teapot palette — warm cream + dusty slate blue */
+  --color-bg: #f5f3ef;
+  --color-surface: #faf9f6;
+  --color-surface-2: #ffffff;
+  --color-surface-offset: #eeebe5;
+  --color-surface-dynamic: #e5e1d9;
+  --color-divider: #dedad2;
+  --color-border: #cdc9c0;
+
+  --color-text: #2a2620;
+  --color-text-muted: #7a7469;
+  --color-text-faint: #b2ada4;
+  --color-text-inverse: #faf9f6;
+
+  /* Primary: slate-blue from the business card leaves */
+  --color-primary: #4a6480;
+  --color-primary-hover: #3a5068;
+  --color-primary-active: #2c3d50;
+  --color-primary-highlight: #dde5ee;
+  --color-primary-soft: #eef1f6;
+
+  /* Accent: warm taupe-green from teapot */
+  --color-accent: #5c7a6e;
+  --color-accent-hover: #4a6459;
+  --color-accent-highlight: #daeae4;
+
+  --color-warning: #9a6a1e;
+  --color-warning-highlight: #f0e4c8;
+  --color-error: #a04040;
+  --color-error-hover: #883434;
+  --color-error-highlight: #f0dede;
+  --color-success: #3d6e50;
+  --color-success-highlight: #d4e8dc;
+  --color-gold: #9a7a2a;
+  --color-gold-highlight: #f0e8cc;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+  --transition: 160ms cubic-bezier(0.16,1,0.3,1);
+  --shadow-sm: 0 1px 3px rgba(42,38,32,0.07);
+  --shadow-md: 0 4px 14px rgba(42,38,32,0.09);
+  --shadow-lg: 0 12px 36px rgba(42,38,32,0.13);
+  --content-wide: 1340px;
+}
+
+[data-theme="dark"] {
+  --color-bg:#161410;--color-surface:#1c1a16;--color-surface-2:#221f1a;
+  --color-surface-offset:#1e1c17;--color-surface-dynamic:#2c2a24;
+  --color-divider:#26231e;--color-border:#363028;
+  --color-text:#cec9c0;--color-text-muted:#7a7469;--color-text-faint:#504c44;
+  --color-text-inverse:#1c1a16;
+  --color-primary:#7a9cba;--color-primary-hover:#6688a6;--color-primary-active:#5274908;
+  --color-primary-highlight:#1e2d3a;--color-primary-soft:#192028;
+  --color-accent:#7aaa96;--color-accent-hover:#64947e;--color-accent-highlight:#1a2e27;
+  --color-warning:#c4902a;--color-warning-highlight:#3a2e10;
+  --color-error:#c06060;--color-error-hover:#aa4c4c;--color-error-highlight:#3a1f1f;
+  --color-success:#5aa870;--color-success-highlight:#1a3024;
+  --color-gold:#c4a040;--color-gold-highlight:#382a0e;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.25);--shadow-md:0 4px 14px rgba(0,0,0,0.35);
+  --shadow-lg:0 12px 36px rgba(0,0,0,0.45);
+}
+
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);display:flex;flex-direction:column;font-weight:300;letter-spacing:0.01em}
+img,svg{display:block;max-width:100%}
+input,button,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:none}
+table{border-collapse:collapse;width:100%}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.15}
+a,button,[role="button"],input,textarea,select{transition:color var(--transition),background var(--transition),border-color var(--transition),box-shadow var(--transition),opacity var(--transition)}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== LAYOUT ===== */
+.app-shell{display:flex;flex-direction:column;min-height:100dvh}
+
+/* Topbar with botanical motif */
+.topbar{
+  display:flex;align-items:center;gap:var(--space-4);
+  padding:0 var(--space-6);height:60px;
+  background:var(--color-surface);
+  border-bottom:1px solid var(--color-divider);
+  position:sticky;top:0;z-index:100;
+}
+
+/* Decorative leaf strip at top of topbar */
+.topbar::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:2px;
+  background: linear-gradient(90deg,
+    var(--color-primary-highlight) 0%,
+    var(--color-primary) 30%,
+    var(--color-accent) 60%,
+    var(--color-primary-highlight) 100%);
+}
+
+.logo{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;color:var(--color-text);flex-shrink:0}
+.logo-mark svg{color:var(--color-primary)}
+.logo-name{
+  display:flex;flex-direction:column;
+  line-height:1;
+}
+.logo-name-main{
+  font-family:var(--font-display);
+  font-size:1.35rem;
+  font-weight:500;
+  letter-spacing:0.03em;
+  color:var(--color-text);
+}
+.logo-name-sub{
+  font-size:0.6rem;
+  font-weight:500;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--color-text-muted);
+  margin-top:1px;
+}
+
+.topbar-nav{display:flex;align-items:center;gap:1px;margin-left:var(--space-8);flex:1;overflow-x:auto;scrollbar-width:none}
+.topbar-nav::-webkit-scrollbar{display:none}
+
+.nav-tab{
+  display:flex;align-items:center;gap:var(--space-2);
+  padding:var(--space-2) var(--space-4);
+  border-radius:var(--radius-md);
+  font-size:var(--text-sm);font-weight:500;
+  color:var(--color-text-muted);white-space:nowrap;
+  border:none;background:none;cursor:pointer;
+  letter-spacing:0.03em;
+}
+.nav-tab:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.nav-tab.active{background:var(--color-primary-soft);color:var(--color-primary)}
+.nav-tab svg{width:15px;height:15px;flex-shrink:0}
+
+.topbar-actions{display:flex;align-items:center;gap:var(--space-2);margin-left:auto;flex-shrink:0}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);color:var(--color-text-muted)}
+.icon-btn:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.icon-btn svg{width:17px;height:17px}
+
+.page-content{flex:1;overflow-y:auto;padding:var(--space-6) var(--space-6) var(--space-12)}
+.page-inner{max-width:var(--content-wide);margin-inline:auto}
+
+/* ===== TYPOGRAPHY ===== */
+.page-title{
+  font-size:var(--text-xl);
+  font-family:var(--font-display);
+  font-weight:400;
+  letter-spacing:0.01em;
+  font-style:italic;
+}
+.page-subtitle{font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-1);font-weight:300;letter-spacing:0.02em}
+.section-label{font-size:var(--text-xs);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted)}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:var(--space-2);
+  padding:var(--space-2) var(--space-4);
+  border-radius:var(--radius-md);
+  font-size:var(--text-sm);font-weight:500;
+  cursor:pointer;border:none;white-space:nowrap;line-height:1;
+  letter-spacing:0.03em;
+}
+.btn svg{width:14px;height:14px}
+.btn-primary{background:var(--color-primary);color:var(--color-text-inverse)}
+.btn-primary:hover{background:var(--color-primary-hover)}
+.btn-primary:active{background:var(--color-primary-active)}
+.btn-secondary{background:var(--color-surface-offset);color:var(--color-text);border:1px solid var(--color-border)}
+.btn-secondary:hover{background:var(--color-surface-dynamic)}
+.btn-danger{background:var(--color-error-highlight);color:var(--color-error)}
+.btn-danger:hover{background:var(--color-error);color:#fff}
+.btn-accent{background:var(--color-accent);color:#fff}
+.btn-accent:hover{background:var(--color-accent-hover)}
+.btn-sm{padding:var(--space-1) var(--space-3);font-size:var(--text-xs)}
+.btn-lg{padding:var(--space-3) var(--space-6);font-size:var(--text-base)}
+
+/* ===== CARDS & TABLES ===== */
+.card{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-sm)}
+.data-table{width:100%;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-sm)}
+.data-table table{width:100%}
+.data-table thead th{
+  background:var(--color-surface-offset);
+  padding:var(--space-3) var(--space-4);
+  text-align:left;
+  font-size:var(--text-xs);font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--color-text-muted);
+  border-bottom:1px solid var(--color-divider);
+}
+.data-table tbody td{padding:var(--space-3) var(--space-4);font-size:var(--text-sm);border-bottom:1px solid var(--color-divider)}
+.data-table tbody tr:last-child td{border-bottom:none}
+.data-table tbody tr:hover td{background:var(--color-surface-offset)}
+
+/* ===== FORMS ===== */
+.form-group{display:flex;flex-direction:column;gap:var(--space-1)}
+.form-label{font-size:var(--text-sm);font-weight:500;color:var(--color-text);letter-spacing:0.02em}
+.form-input,.form-select,.form-textarea{
+  padding:var(--space-2) var(--space-3);
+  background:var(--color-surface-2);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-md);
+  font-size:var(--text-sm);color:var(--color-text);width:100%;
+  font-weight:300;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:2px solid var(--color-primary);outline-offset:0;border-color:var(--color-primary)}
+.form-select{
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;padding-right:var(--space-8);
+}
+.form-textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;gap:var(--space-4)}
+@media(min-width:600px){.form-row.cols-2{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.form-row.cols-3{grid-template-columns:1fr 1fr 1fr}}
+
+/* ===== BADGES ===== */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:500;white-space:nowrap;letter-spacing:0.04em}
+.badge-green{background:var(--color-success-highlight);color:var(--color-success)}
+.badge-red{background:var(--color-error-highlight);color:var(--color-error)}
+.badge-gold{background:var(--color-gold-highlight);color:var(--color-gold)}
+.badge-blue{background:var(--color-primary-highlight);color:var(--color-primary)}
+.badge-muted{background:var(--color-surface-offset);color:var(--color-text-muted)}
+.badge-primary{background:var(--color-primary-highlight);color:var(--color-primary)}
+
+/* ===== MODAL ===== */
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,16,10,0.5);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:var(--space-4)}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);width:100%;max-width:540px;max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:var(--space-5) var(--space-6);border-bottom:1px solid var(--color-divider)}
+.modal-title{font-size:var(--text-lg);font-family:var(--font-display);font-weight:400;font-style:italic;letter-spacing:0.02em}
+.modal-body{padding:var(--space-6)}
+.modal-footer{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3);padding:var(--space-4) var(--space-6);border-top:1px solid var(--color-divider)}
+
+/* ===== TOAST ===== */
+#toast-container{position:fixed;bottom:var(--space-6);right:var(--space-6);z-index:300;display:flex;flex-direction:column;gap:var(--space-2)}
+.toast{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-5);background:var(--color-text);color:var(--color-bg);border-radius:var(--radius-lg);font-size:var(--text-sm);font-weight:400;box-shadow:var(--shadow-lg);animation:slide-in .2s ease-out;max-width:320px;letter-spacing:0.02em}
+.toast.success{background:var(--color-success)}
+.toast.error{background:var(--color-error)}
+.toast.warning{background:var(--color-warning)}
+@keyframes slide-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.toast.fade-out{animation:fade-out .3s ease-out forwards}
+@keyframes fade-out{to{opacity:0;transform:translateY(-4px)}}
+.toast svg{width:15px;height:15px;flex-shrink:0}
+
+/* ===== SEARCH BAR ===== */
+.search-wrap{position:relative;flex:1}
+.search-wrap svg{position:absolute;left:var(--space-3);top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--color-text-muted);pointer-events:none}
+.search-input{padding-left:calc(var(--space-3)*2 + 15px);width:100%}
+
+/* ===== PAGE TABS ===== */
+.view{display:none}
+.view.active{display:block}
+
+/* ===== HEADER ROW ===== */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);margin-bottom:var(--space-6)}
+.page-header-left{display:flex;flex-direction:column;gap:var(--space-1)}
+.toolbar{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+
+/* ===== KPI GRID ===== */
+.kpi-grid{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:var(--space-6)}
+.kpi-card{
+  background:var(--color-surface);
+  border:1px solid var(--color-divider);
+  border-radius:var(--radius-xl);
+  padding:var(--space-5);
+  box-shadow:var(--shadow-sm);
+  position:relative;
+  overflow:hidden;
+}
+.kpi-card::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--color-primary-highlight),var(--color-primary));
+  opacity:0.6;
+}
+.kpi-label{font-size:var(--text-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-2)}
+.kpi-value{font-size:2rem;font-family:var(--font-display);font-weight:300;letter-spacing:-.01em;color:var(--color-text)}
+.kpi-sub{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1);font-weight:300}
+
+/* ===== POS SPECIFIC ===== */
+.pos-layout{display:grid;grid-template-columns:1fr 380px;gap:var(--space-6);height:calc(100vh - 60px - var(--space-12))}
+@media(max-width:900px){.pos-layout{grid-template-columns:1fr;height:auto}}
+.pos-left{display:flex;flex-direction:column;gap:var(--space-4);overflow:hidden}
+.pos-search-bar{display:flex;gap:var(--space-3);align-items:center}
+
+.tea-type-chips{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.chip{
+  padding:var(--space-1) var(--space-3);
+  border-radius:var(--radius-full);
+  font-size:var(--text-xs);font-weight:500;
+  cursor:pointer;
+  border:1px solid var(--color-border);
+  background:var(--color-surface);
+  color:var(--color-text-muted);
+  letter-spacing:0.04em;
+}
+.chip:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.chip.active{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:var(--space-3);overflow-y:auto;flex:1;padding-right:4px}
+
+.product-card{
+  background:var(--color-surface);
+  border:1px solid var(--color-divider);
+  border-radius:var(--radius-lg);
+  padding:var(--space-4);
+  cursor:pointer;
+  transition:all var(--transition);
+  position:relative;
+  overflow:hidden;
+}
+.product-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--color-primary-highlight);
+  transition:background var(--transition);
+}
+.product-card:hover{border-color:var(--color-primary);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.product-card:hover::before{background:var(--color-primary)}
+.product-card.out-of-stock{opacity:.45;cursor:not-allowed}
+.product-name{font-size:var(--text-sm);font-weight:500;line-height:1.35;margin-bottom:var(--space-1)}
+.product-supplier{font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:var(--space-2);font-weight:300}
+.product-price{font-size:var(--text-base);font-weight:600;color:var(--color-primary);font-variant-numeric:tabular-nums;font-family:var(--font-display);font-size:1.1rem}
+.product-stock{font-size:var(--text-xs);color:var(--color-text-faint);font-weight:300}
+.product-type-tag{
+  display:inline-block;
+  font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  padding:2px 7px;border-radius:var(--radius-sm);
+  background:var(--color-primary-soft);
+  color:var(--color-primary);
+  margin-bottom:var(--space-2);
+}
+
+/* Cart */
+.cart-panel{
+  background:var(--color-surface);
+  border:1px solid var(--color-divider);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;overflow:hidden;height:100%;
+}
+.cart-header{
+  padding:var(--space-4) var(--space-5);
+  border-bottom:1px solid var(--color-divider);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--color-surface-offset);
+}
+.cart-title{
+  font-family:var(--font-display);
+  font-size:1.1rem;
+  font-weight:400;
+  font-style:italic;
+  letter-spacing:0.02em;
+}
+.cart-items{flex:1;overflow-y:auto;padding:var(--space-3) var(--space-5)}
+.cart-item{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider)}
+.cart-item:last-child{border-bottom:none}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:var(--text-sm);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item-price{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:300}
+.cart-item-controls{display:flex;align-items:center;gap:var(--space-1);flex-shrink:0}
+.qty-btn{width:26px;height:26px;border-radius:var(--radius-md);background:var(--color-surface-offset);font-size:var(--text-base);font-weight:500;display:flex;align-items:center;justify-content:center;color:var(--color-text)}
+.qty-btn:hover{background:var(--color-primary);color:#fff}
+.qty-display{width:28px;text-align:center;font-size:var(--text-sm);font-weight:600;font-variant-numeric:tabular-nums}
+.cart-item-total{font-size:var(--text-sm);font-weight:600;font-variant-numeric:tabular-nums;width:52px;text-align:right;flex-shrink:0;font-family:var(--font-display);font-size:1rem}
+.cart-remove{color:var(--color-text-faint);padding:4px;border-radius:var(--radius-sm)}
+.cart-remove:hover{color:var(--color-error);background:var(--color-error-highlight)}
+.cart-remove svg{width:13px;height:13px}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:var(--space-3);color:var(--color-text-muted);padding:var(--space-8)}
+.cart-empty svg{width:38px;height:38px;color:var(--color-text-faint)}
+.cart-empty p{font-size:var(--text-sm);text-align:center;font-weight:300;font-style:italic;font-family:var(--font-display);font-size:1rem}
+.cart-summary{padding:var(--space-4) var(--space-5);border-top:1px solid var(--color-divider)}
+.cart-line{display:flex;justify-content:space-between;font-size:var(--text-sm);margin-bottom:var(--space-2)}
+.cart-line span:last-child{font-variant-numeric:tabular-nums}
+.cart-line.total{font-size:1rem;font-weight:600;padding-top:var(--space-2);border-top:1px solid var(--color-divider);margin-top:var(--space-2);font-family:var(--font-display);font-size:1.1rem;font-style:italic}
+
+.pay-row{display:flex;gap:var(--space-2);margin-top:var(--space-4)}
+.pay-method{
+  flex:1;padding:var(--space-2);
+  border-radius:var(--radius-md);
+  border:1px solid var(--color-border);
+  font-size:var(--text-xs);font-weight:500;
+  cursor:pointer;text-align:center;
+  background:var(--color-surface);
+  letter-spacing:0.06em;text-transform:uppercase;
+}
+.pay-method:hover{background:var(--color-surface-offset)}
+.pay-method.active{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+
+.confirm-btn{
+  width:100%;margin-top:var(--space-3);padding:var(--space-4);
+  font-size:var(--text-base);font-weight:500;
+  border-radius:var(--radius-lg);
+  background:var(--color-accent);color:#fff;
+  cursor:pointer;border:none;
+  transition:background var(--transition);
+  letter-spacing:0.06em;text-transform:uppercase;font-size:0.8rem;
+  font-family:var(--font-body);
+}
+.confirm-btn:hover{background:var(--color-accent-hover)}
+.confirm-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* Receipt */
+.receipt{background:#fff;padding:var(--space-6);border-radius:var(--radius-lg);font-family:monospace;font-size:13px;line-height:1.7;max-width:300px;margin:auto}
+.receipt-header{text-align:center;margin-bottom:var(--space-4);border-bottom:1px dashed #ccc;padding-bottom:var(--space-3)}
+.receipt-row{display:flex;justify-content:space-between;gap:var(--space-4)}
+.receipt-divider{border:none;border-top:1px dashed #ccc;margin:var(--space-2) 0}
+.receipt-total{font-weight:700;font-size:15px}
+
+/* ===== ANALYTICS ===== */
+.chart-grid{display:grid;gap:var(--space-6);grid-template-columns:repeat(auto-fill,minmax(420px,1fr));margin-top:var(--space-6)}
+.chart-card{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-sm)}
+.chart-card-title{font-size:var(--text-sm);font-weight:600;margin-bottom:var(--space-4);letter-spacing:0.06em;text-transform:uppercase;color:var(--color-text-muted)}
+.chart-wrap{position:relative;height:240px}
+.aging-list{display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-2)}
+.aging-row{display:flex;align-items:center;gap:var(--space-3)}
+.aging-bar-wrap{flex:1;background:var(--color-surface-offset);border-radius:var(--radius-full);height:6px;overflow:hidden}
+.aging-bar{height:100%;border-radius:var(--radius-full);background:var(--color-primary)}
+.aging-bar.warning{background:var(--color-warning)}
+.aging-bar.danger{background:var(--color-error)}
+.aging-label{font-size:var(--text-sm);min-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:300}
+.aging-days{font-size:var(--text-xs);color:var(--color-text-muted);min-width:50px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== PERIOD PICKER ===== */
+.period-picker{display:flex;gap:2px;background:var(--color-surface-offset);border-radius:var(--radius-md);padding:2px}
+.period-btn{padding:var(--space-1) var(--space-3);border-radius:calc(var(--radius-md) - 2px);font-size:var(--text-xs);font-weight:500;cursor:pointer;border:none;color:var(--color-text-muted);background:none;letter-spacing:0.05em}
+.period-btn:hover{color:var(--color-text)}
+.period-btn.active{background:var(--color-surface-2);color:var(--color-primary);box-shadow:var(--shadow-sm)}
+
+/* ===== SALES TABLE ===== */
+.status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:6px;flex-shrink:0}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--color-surface-dynamic);border-radius:99px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .topbar{padding:0 var(--space-4)}
+  .page-content{padding:var(--space-4)}
+  .chart-grid{grid-template-columns:1fr}
+  .pos-layout{grid-template-columns:1fr;height:auto}
+  .product-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+
+body.modal-open{overflow:hidden}
+
+/* ===== BOTANICAL DECORATIVE SVG ===== */
+.page-watermark {
+  position: fixed;
+  top: 60px; right: 0;
+  width: 260px; height: 260px;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+</style>
+</head>
+<body>
+<a href="#main" style="position:absolute;left:-999px">Skip to content</a>
+
+<!-- Decorative botanical watermark -->
+<svg class="page-watermark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g fill="var(--color-primary)" stroke="none">
+    <ellipse cx="160" cy="20" rx="12" ry="5" transform="rotate(-30 160 20)"/>
+    <ellipse cx="150" cy="35" rx="14" ry="5.5" transform="rotate(-25 150 35)"/>
+    <ellipse cx="175" cy="30" rx="11" ry="4.5" transform="rotate(-15 175 30)"/>
+    <ellipse cx="140" cy="50" rx="16" ry="6" transform="rotate(-20 140 50)"/>
+    <ellipse cx="165" cy="48" rx="13" ry="5" transform="rotate(-10 165 48)"/>
+    <ellipse cx="185" cy="42" rx="10" ry="4" transform="rotate(-5 185 42)"/>
+    <ellipse cx="130" cy="68" rx="15" ry="5.5" transform="rotate(-15 130 68)"/>
+    <ellipse cx="155" cy="65" rx="14" ry="5" transform="rotate(-8 155 65)"/>
+    <ellipse cx="178" cy="60" rx="11" ry="4.5" transform="rotate(-3 178 60)"/>
+    <ellipse cx="195" cy="55" rx="8" ry="3.5" transform="rotate(5 195 55)"/>
+    <line x1="170" y1="10" x2="120" y2="100" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="160" y1="20" x2="170" y2="10" stroke="currentColor" stroke-width="1"/>
+    <line x1="150" y1="35" x2="165" y2="22" stroke="currentColor" stroke-width="1"/>
+    <line x1="140" y1="50" x2="158" y2="36" stroke="currentColor" stroke-width="1"/>
+    <line x1="130" y1="68" x2="148" y2="52" stroke="currentColor" stroke-width="1"/>
+  </g>
+</svg>
+
+<div class="app-shell">
+<!-- ===== TOP BAR ===== -->
+<header class="topbar" role="banner">
+  <a href="#" class="logo" aria-label="Blue Teapot Home">
+    <!-- Teapot SVG logo mark -->
+    <span class="logo-mark">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Steam wisps -->
+        <path d="M10 6 Q9 4 10 2 Q11 4 10 6" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <path d="M13 5 Q12 3 13 1 Q14 3 13 5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <!-- Teapot body -->
+        <ellipse cx="15" cy="20" rx="9" ry="7" fill="currentColor" opacity="0.15"/>
+        <ellipse cx="15" cy="20" rx="9" ry="7" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <!-- Spout -->
+        <path d="M6 17 Q2 16 2 20 Q2 22 6 21" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Handle -->
+        <path d="M24 17 Q29 17 29 20 Q29 23 24 23" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Lid -->
+        <path d="M9 13 Q15 11 21 13" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="15" cy="12" r="1.5" fill="currentColor"/>
+        <!-- Tea leaf accent -->
+        <path d="M13 8 Q15 5 17 8 Q16 10 13 8Z" fill="currentColor" opacity="0.5"/>
+      </svg>
+    </span>
+    <span class="logo-name">
+      <span class="logo-name-main">Blue Teapot</span>
+      <span class="logo-name-sub">Tea &amp; Herb Company</span>
+    </span>
+  </a>
+
+  <nav class="topbar-nav" role="navigation" aria-label="Main navigation">
+    <button class="nav-tab active" data-view="pos" onclick="switchView('pos')">
+      <i data-lucide="shopping-cart"></i> POS Terminal
+    </button>
+    <button class="nav-tab" data-view="teas" onclick="switchView('teas')">
+      <i data-lucide="package"></i> Tea Inventory
+    </button>
+    <button class="nav-tab" data-view="suppliers" onclick="switchView('suppliers')">
+      <i data-lucide="truck"></i> Suppliers
+    </button>
+    <button class="nav-tab" data-view="sales" onclick="switchView('sales')">
+      <i data-lucide="receipt"></i> Sales History
+    </button>
+    <button class="nav-tab" data-view="analytics" onclick="switchView('analytics')">
+      <i data-lucide="bar-chart-2"></i> Analytics
+    </button>
+  </nav>
+
+  <div class="topbar-actions">
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">
+      <i data-lucide="sun"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main id="main" class="page-content">
+<div class="page-inner" style="position:relative;z-index:1">
+
+<!-- ============================
+     VIEW: POS TERMINAL
+============================= -->
+<section class="view active" id="view-pos" aria-label="POS Terminal">
+  <div class="pos-layout">
+    <div class="pos-left">
+      <div class="pos-search-bar">
+        <div class="search-wrap" style="flex:1">
+          <i data-lucide="search"></i>
+          <input type="search" class="form-input search-input" id="pos-search" placeholder="Search teas…" oninput="renderProducts()" aria-label="Search teas">
+        </div>
+      </div>
+      <div class="tea-type-chips" id="type-chips"></div>
+      <div class="product-grid" id="product-grid" role="list" aria-label="Available teas"></div>
+    </div>
+
+    <aside class="cart-panel" aria-label="Shopping cart">
+      <div class="cart-header">
+        <span class="cart-title">Current Order</span>
+        <button class="btn btn-sm btn-danger" onclick="clearCart()" id="clear-cart-btn" style="display:none">Clear</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <div class="cart-empty">
+          <i data-lucide="shopping-basket"></i>
+          <p>Tap a tea to add it to the order</p>
+        </div>
+      </div>
+      <div class="cart-summary">
+        <div class="cart-line"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+        <div class="cart-line"><span style="color:var(--color-text-muted);font-size:var(--text-xs)">GST (5%)</span><span id="cart-gst" style="color:var(--color-text-muted);font-size:var(--text-xs)">$0.00</span></div>
+        <div class="cart-line total"><span>Total</span><span id="cart-total">$0.00</span></div>
+        <div class="pay-row" role="group" aria-label="Payment method">
+          <button class="pay-method active" onclick="setPayMethod('cash')" id="pay-cash">Cash</button>
+          <button class="pay-method" onclick="setPayMethod('card')" id="pay-card">Card</button>
+          <button class="pay-method" onclick="setPayMethod('tap')" id="pay-tap">Tap</button>
+        </div>
+        <button class="confirm-btn" id="confirm-btn" onclick="confirmSale()" disabled>Confirm Sale</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================
+     VIEW: TEA INVENTORY
+============================= -->
+<section class="view" id="view-teas" aria-label="Tea Inventory">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1 class="page-title">Tea Inventory</h1>
+      <p class="page-subtitle">Product catalogue with pricing and stock levels</p>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <i data-lucide="search"></i>
+        <input type="search" class="form-input search-input" id="tea-search" placeholder="Search teas…" oninput="renderTeasTable()" aria-label="Search teas" style="width:220px">
+      </div>
+      <button class="btn btn-primary" onclick="openTeaModal()">
+        <i data-lucide="plus"></i> Add Tea
+      </button>
+    </div>
+  </div>
+  <div class="data-table" role="region" aria-label="Tea inventory table">
+    <table>
+      <thead>
+        <tr>
+          <th>Tea Name</th><th>Type</th><th>Supplier</th><th>Origin</th>
+          <th>Package</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="teas-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================
+     VIEW: SUPPLIERS
+============================= -->
+<section class="view" id="view-suppliers" aria-label="Supplier Database">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1 class="page-title">Suppliers</h1>
+      <p class="page-subtitle">Supplier directory and tea sourcing relationships</p>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <i data-lucide="search"></i>
+        <input type="search" class="form-input search-input" id="supplier-search" placeholder="Search suppliers…" oninput="renderSuppliersTable()" aria-label="Search suppliers" style="width:220px">
+      </div>
+      <button class="btn btn-primary" onclick="openSupplierModal()">
+        <i data-lucide="plus"></i> Add Supplier
+      </button>
+    </div>
+  </div>
+  <div class="data-table" role="region" aria-label="Suppliers table">
+    <table>
+      <thead>
+        <tr>
+          <th>Supplier Name</th><th>Country</th><th>Contact</th>
+          <th>Teas Supplied</th><th>Currency</th><th>Lead Time</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="suppliers-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================
+     VIEW: SALES HISTORY
+============================= -->
+<section class="view" id="view-sales" aria-label="Sales History">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1 class="page-title">Sales History</h1>
+      <p class="page-subtitle">All transactions — view or cancel any sale</p>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <i data-lucide="search"></i>
+        <input type="search" class="form-input search-input" id="sales-search" placeholder="Search sales…" oninput="renderSalesTable()" aria-label="Search sales" style="width:200px">
+      </div>
+      <select class="form-select" id="sales-filter" onchange="renderSalesTable()" style="width:140px" aria-label="Filter by status">
+        <option value="all">All Status</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+  </div>
+  <div class="data-table" role="region" aria-label="Sales history table">
+    <table>
+      <thead>
+        <tr>
+          <th>Sale ID</th><th>Date / Time</th><th>Items</th><th>Subtotal</th>
+          <th>GST</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="sales-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================
+     VIEW: ANALYTICS
+============================= -->
+<section class="view" id="view-analytics" aria-label="Analytics">
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1 class="page-title">Analytics</h1>
+      <p class="page-subtitle">Sales performance and inventory insights</p>
+    </div>
+    <div class="toolbar">
+      <div class="period-picker" role="group" aria-label="Select time period">
+        <button class="period-btn active" onclick="setPeriod(7,this)">7d</button>
+        <button class="period-btn" onclick="setPeriod(30,this)">30d</button>
+        <button class="period-btn" onclick="setPeriod(90,this)">90d</button>
+        <button class="period-btn" onclick="setPeriod(365,this)">1y</button>
+      </div>
+    </div>
+  </div>
+  <div class="kpi-grid" id="analytics-kpis"></div>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">Top Products by Units Sold</div>
+      <div class="chart-wrap"><canvas id="chart-top-products"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Revenue by Tea Type</div>
+      <div class="chart-wrap"><canvas id="chart-by-type"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Daily Revenue</div>
+      <div class="chart-wrap"><canvas id="chart-daily"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title" id="aging-title">Slowest Moving — Days Since Last Sale</div>
+      <div class="aging-list" id="aging-list"></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Supplier Modal -->
+<div class="modal-backdrop" id="modal-supplier" role="dialog" aria-modal="true" aria-labelledby="modal-supplier-title">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-supplier-title">Add Supplier</span>
+      <button class="icon-btn" onclick="closeModal('modal-supplier')" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="supplier-edit-id">
+      <div class="form-row cols-2" style="gap:var(--space-4)">
+        <div class="form-group">
+          <label class="form-label" for="s-name">Supplier Name *</label>
+          <input class="form-input" id="s-name" type="text" placeholder="e.g. Fujian Tea Co.">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-country">Country *</label>
+          <select class="form-select" id="s-country">
+            <option value="">Select country…</option>
+            <option>China</option><option>Japan</option><option>Taiwan</option>
+            <option>India</option><option>Sri Lanka</option><option>South Korea</option>
+            <option>Nepal</option><option>Kenya</option><option>Vietnam</option>
+            <option>Thailand</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-contact">Contact Name</label>
+          <input class="form-input" id="s-contact" type="text" placeholder="e.g. Wei Zhang">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-email">Email</label>
+          <input class="form-input" id="s-email" type="email" placeholder="supplier@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-currency">Currency</label>
+          <select class="form-select" id="s-currency">
+            <option value="CAD">CAD</option><option value="CNY">CNY</option>
+            <option value="JPY">JPY</option><option value="TWD">TWD</option>
+            <option value="INR">INR</option><option value="USD">USD</option>
+            <option value="LKR">LKR</option><option value="EUR">EUR</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="s-lead">Lead Time (days)</label>
+          <input class="form-input" id="s-lead" type="number" min="1" placeholder="14">
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:var(--space-4)">
+        <label class="form-label" for="s-notes">Notes</label>
+        <textarea class="form-textarea" id="s-notes" placeholder="Min order qty, shipping terms, etc."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-supplier')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSupplier()">Save Supplier</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tea Modal -->
+<div class="modal-backdrop" id="modal-tea" role="dialog" aria-modal="true" aria-labelledby="modal-tea-title">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-tea-title">Add Tea</span>
+      <button class="icon-btn" onclick="closeModal('modal-tea')" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="tea-edit-id">
+      <div class="form-row cols-2" style="gap:var(--space-4)">
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label" for="t-name">Tea Name *</label>
+          <input class="form-input" id="t-name" type="text" placeholder="e.g. Dragon Well (Longjing) 50g">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="t-type">Tea Type *</label>
+          <select class="form-select" id="t-type">
+            <option value="">Select type…</option>
+            <option>Green</option><option>Black</option><option>Oolong</option>
+            <option>White</option><option>Pu-erh</option><option>Herbal</option>
+            <option>Chai</option><option>Matcha</option><option>Yellow</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="t-supplier">Supplier *</label>
+          <select class="form-select" id="t-supplier">
+            <option value="">Select supplier…</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="t-origin">Origin</label>
+          <input class="form-input" id="t-origin" type="text" placeholder="e.g. Hangzhou, China">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="t-package">Package Size</label>
+          <input class="form-input" id="t-package" type="text" placeholder="e.g. 50g, 100g">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="t-price">Price (CAD) *</label>
+          <input class="form-input" id="t-price" type="number" min="0" step="0.01" placeholder="12.00">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="t-stock">Units in Stock *</label>
+          <input class="form-input" id="t-stock" type="number" min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="t-reorder">Reorder Threshold</label>
+          <input class="form-input" id="t-reorder" type="number" min="0" placeholder="5">
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label" for="t-notes">Description / Notes</label>
+          <textarea class="form-textarea" id="t-notes" placeholder="Tasting notes, brewing tips, etc."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-tea')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTea()">Save Tea</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sale Detail Modal -->
+<div class="modal-backdrop" id="modal-sale" role="dialog" aria-modal="true" aria-labelledby="modal-sale-title">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-sale-title">Sale Details</span>
+      <button class="icon-btn" onclick="closeModal('modal-sale')" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body" id="modal-sale-body"></div>
+    <div class="modal-footer" id="modal-sale-footer"></div>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal-backdrop" id="modal-receipt" role="dialog" aria-modal="true" aria-labelledby="receipt-heading">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-header">
+      <span class="modal-title" id="receipt-heading">Sale Complete</span>
+      <button class="icon-btn" onclick="closeModal('modal-receipt')" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div id="receipt-content"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-receipt')">Done</button>
+      <button class="btn btn-primary" onclick="window.print()"><i data-lucide="printer"></i> Print Receipt</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container" role="status" aria-live="polite"></div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+'use strict';
+
+// ─── THEME TOGGLE ───────────────────────────────────────────────
+(function(){
+  const btn = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  function setIcon(){
+    if(!btn) return;
+    btn.innerHTML = theme==='dark'
+      ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`
+      : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+  }
+  setIcon();
+  if(btn) btn.addEventListener('click', ()=>{ theme=theme==='dark'?'light':'dark'; root.setAttribute('data-theme',theme); setIcon(); if(currentView==='analytics') renderAnalytics(); });
+})();
+
+// ─── SEED DATA ───────────────────────────────────────────────────
+let suppliers = [
+  {id:'s1', name:'Fujian Harvest Tea', country:'China', contact:'Wei Zhang', email:'wei@fujian-tea.cn', currency:'CNY', lead:18, notes:'Specialises in oolongs and white teas. Min order 2kg per SKU.'},
+  {id:'s2', name:'Yunnan Golden Leaf', country:'China', contact:'Li Mei', email:'limei@yungoldleaf.com', currency:'CNY', lead:21, notes:'Premium pu-erh and black teas from Yunnan province.'},
+  {id:'s3', name:'Uji Matcha House', country:'Japan', contact:'Hiroshi Tanaka', email:'htanaka@ujimh.jp', currency:'JPY', lead:14, notes:'Ceremonial and culinary matcha. Cold-chain shipping required.'},
+  {id:'s4', name:'Darjeeling Estates', country:'India', contact:'Priya Sharma', email:'priya@darjeelingestates.in', currency:'INR', lead:28, notes:'First and second flush black teas. Seasonal availability.'},
+  {id:'s5', name:'Ali Shan Tea Farm', country:'Taiwan', contact:'Chen Wei', email:'chenw@alishan.tw', currency:'TWD', lead:16, notes:'High-altitude oolongs. Very limited stock.'},
+];
+
+let teas = [
+  {id:'t1', name:'Dragon Well (Longjing) 50g', type:'Green', supplierId:'s1', origin:'Hangzhou, China', package:'50g', price:14.00, stock:28, reorder:8, notes:'Light, grassy flavour. Pre-Qingming harvest.', lastSold:daysAgo(1)},
+  {id:'t2', name:'Tie Guan Yin Oolong 100g', type:'Oolong', supplierId:'s1', origin:'Fujian, China', package:'100g', price:22.00, stock:15, reorder:5, notes:'Medium roast. Orchid aroma.', lastSold:daysAgo(3)},
+  {id:'t3', name:'Golden Yunnan Black 50g', type:'Black', supplierId:'s2', origin:'Yunnan, China', package:'50g', price:12.50, stock:33, reorder:10, notes:'Malty, smooth. Great for English breakfast style.', lastSold:daysAgo(0)},
+  {id:'t4', name:'Aged Pu-erh Cake 250g', type:'Pu-erh', supplierId:'s2', origin:'Yunnan, China', package:'250g', price:38.00, stock:7, reorder:3, notes:'2018 vintage. Earthy, complex.', lastSold:daysAgo(12)},
+  {id:'t5', name:'Ceremonial Matcha 30g', type:'Matcha', supplierId:'s3', origin:'Uji, Japan', package:'30g', price:28.00, stock:11, reorder:4, notes:'Bright green, umami forward. Whisk or latte.', lastSold:daysAgo(2)},
+  {id:'t6', name:'Darjeeling First Flush 75g', type:'Black', supplierId:'s4', origin:'Darjeeling, India', package:'75g', price:18.00, stock:22, reorder:6, notes:'Muscatel character. Light amber cup.', lastSold:daysAgo(5)},
+  {id:'t7', name:'Ali Shan High Mountain 75g', type:'Oolong', supplierId:'s5', origin:'Ali Shan, Taiwan', package:'75g', price:32.00, stock:9, reorder:3, notes:'Buttery, floral. Limited seasonal stock.', lastSold:daysAgo(8)},
+  {id:'t8', name:'Silver Needle White 30g', type:'White', supplierId:'s1', origin:'Fuding, China', package:'30g', price:20.00, stock:14, reorder:4, notes:'Delicate, sweet. Top-grade buds only.', lastSold:daysAgo(4)},
+  {id:'t9', name:'Chamomile Lavender Herbal 40g', type:'Herbal', supplierId:'s1', origin:'Egypt / France', package:'40g', price:9.50, stock:40, reorder:12, notes:'Caffeine-free. Relaxing blend.', lastSold:daysAgo(0)},
+  {id:'t10', name:'Masala Chai Blend 100g', type:'Chai', supplierId:'s4', origin:'India', package:'100g', price:13.00, stock:26, reorder:8, notes:'Warming spices: cardamom, ginger, cinnamon.', lastSold:daysAgo(1)},
+  {id:'t11', name:'Gyokuro Premium 20g', type:'Green', supplierId:'s3', origin:'Yame, Japan', package:'20g', price:24.00, stock:6, reorder:3, notes:'Shaded growth. Deep umami, rich green.', lastSold:daysAgo(22)},
+  {id:'t12', name:'Ceylon Broken Orange Pekoe 100g', type:'Black', supplierId:'s4', origin:'Nuwara Eliya, Sri Lanka', package:'100g', price:10.00, stock:50, reorder:15, notes:'Brisk, bright cup. Excellent with milk.', lastSold:daysAgo(0)},
+];
+
+let sales = [];
+let analyticsPeriod = 7;
+let charts = {};
+let currentView = 'pos';
+
+function daysAgo(n){ const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString(); }
+
+(function seedSales(){
+  const teaIds=['t1','t3','t5','t9','t10','t12','t3','t6','t2','t8'];
+  for(let i=0;i<40;i++){
+    const d=new Date();
+    d.setDate(d.getDate()-Math.floor(Math.random()*30));
+    d.setHours(9+Math.floor(Math.random()*8),Math.floor(Math.random()*60));
+    const items=[];
+    const count=1+Math.floor(Math.random()*3);
+    const pickedIds=[...teaIds].sort(()=>Math.random()-.5).slice(0,count);
+    let sub=0;
+    pickedIds.forEach(tid=>{
+      const tea=teas.find(t=>t.id===tid); if(!tea) return;
+      const qty=1+Math.floor(Math.random()*3);
+      const lineTotal=tea.price*qty; sub+=lineTotal;
+      items.push({teaId:tid,name:tea.name,price:tea.price,qty,lineTotal});
+    });
+    const gst=+(sub*0.05).toFixed(2); const total=+(sub+gst).toFixed(2);
+    const methods=['cash','card','tap'];
+    sales.push({id:'S'+String(1000+i),date:d.toISOString(),items,subtotal:+sub.toFixed(2),gst,total,payment:methods[Math.floor(Math.random()*3)],status:'completed'});
+  }
+  sales.sort((a,b)=>new Date(b.date)-new Date(a.date));
+})();
+
+let cart=[]; let payMethod='cash'; let posTypeFilter='all';
+
+function fmt(n){ return '$'+n.toFixed(2); }
+function fmtDate(iso){
+  const d=new Date(iso);
+  return d.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})+' '+d.toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'});
+}
+function uid(){ return Math.random().toString(36).slice(2,9); }
+
+function toast(msg,type=''){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className='toast'+(type?' '+type:'');
+  t.innerHTML=`<span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{ t.classList.add('fade-out'); setTimeout(()=>t.remove(),350); },2800);
+}
+
+function getSupplierName(id){ const s=suppliers.find(x=>x.id===id); return s?s.name:'—'; }
+function getSupplierById(id){ return suppliers.find(x=>x.id===id)||{}; }
+function getTeaById(id){ return teas.find(x=>x.id===id)||null; }
+
+function openModal(id){ document.getElementById(id).classList.add('open'); document.body.classList.add('modal-open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.classList.remove('modal-open'); }
+document.querySelectorAll('.modal-backdrop').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) closeModal(m.id); });
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m=>closeModal(m.id)); });
+
+function switchView(view){
+  currentView=view;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  document.querySelector(`[data-view="${view}"]`).classList.add('active');
+  if(view==='analytics') renderAnalytics();
+  if(view==='teas') renderTeasTable();
+  if(view==='suppliers') renderSuppliersTable();
+  if(view==='sales') renderSalesTable();
+}
+
+// ─── POS ──────────────────────────────────────────────────────────
+function buildTypeChips(){
+  const types=['all',...new Set(teas.map(t=>t.type).sort())];
+  const c=document.getElementById('type-chips');
+  c.innerHTML=types.map(tp=>`<button class="chip${tp===posTypeFilter?' active':''}" onclick="setTypeFilter('${tp}')">${tp==='all'?'All Types':tp}</button>`).join('');
+}
+function setTypeFilter(t){ posTypeFilter=t; buildTypeChips(); renderProducts(); }
+
+function renderProducts(){
+  const q=(document.getElementById('pos-search').value||'').toLowerCase();
+  const grid=document.getElementById('product-grid');
+  const filtered=teas.filter(t=>{
+    const matchType=posTypeFilter==='all'||t.type===posTypeFilter;
+    const matchQ=!q||t.name.toLowerCase().includes(q)||t.type.toLowerCase().includes(q)||getSupplierName(t.supplierId).toLowerCase().includes(q);
+    return matchType&&matchQ;
+  });
+  if(!filtered.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:var(--space-12);color:var(--color-text-muted);font-size:var(--text-sm);font-style:italic;font-family:var(--font-display)">No teas found matching your search.</div>`;
+    return;
+  }
+  grid.innerHTML=filtered.map(t=>{
+    const oos=t.stock<=0;
+    const low=t.stock>0&&t.stock<=t.reorder;
+    return `<div class="product-card${oos?' out-of-stock':''}" onclick="${oos?'':'addToCart(\''+t.id+'\')'}" role="listitem" aria-label="${t.name}${oos?' (out of stock)':''}">
+      <div class="product-type-tag">${t.type}</div>
+      <div class="product-name">${t.name}</div>
+      <div class="product-supplier">${getSupplierName(t.supplierId)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:auto">
+        <div class="product-price">${fmt(t.price)}</div>
+        <div class="product-stock" style="${low?'color:var(--color-warning)':''}${oos?'color:var(--color-error)':''}">${oos?'Out of stock':low?t.stock+' left ⚠':t.stock+' in stock'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addToCart(teaId){
+  const tea=getTeaById(teaId);
+  if(!tea||tea.stock<=0) return;
+  const existing=cart.find(i=>i.teaId===teaId);
+  if(existing){
+    if(existing.qty>=tea.stock){ toast('Not enough stock','warning'); return; }
+    existing.qty++;
+    existing.lineTotal=+(existing.qty*existing.price).toFixed(2);
+  } else {
+    cart.push({teaId,name:tea.name,price:tea.price,qty:1,lineTotal:tea.price});
+  }
+  renderCart();
+}
+
+function changeQty(teaId,delta){
+  const idx=cart.findIndex(i=>i.teaId===teaId);
+  if(idx===-1) return;
+  const tea=getTeaById(teaId);
+  cart[idx].qty=Math.max(0,cart[idx].qty+delta);
+  if(tea&&cart[idx].qty>tea.stock){ cart[idx].qty=tea.stock; toast('Max stock reached','warning'); }
+  if(cart[idx].qty===0) cart.splice(idx,1);
+  else cart[idx].lineTotal=+(cart[idx].qty*cart[idx].price).toFixed(2);
+  renderCart();
+}
+
+function removeFromCart(teaId){ cart=cart.filter(i=>i.teaId!==teaId); renderCart(); }
+function clearCart(){ cart=[]; renderCart(); }
+
+function renderCart(){
+  const itemsEl=document.getElementById('cart-items');
+  const clearBtn=document.getElementById('clear-cart-btn');
+  const confirmBtn=document.getElementById('confirm-btn');
+  if(!cart.length){
+    itemsEl.innerHTML=`<div class="cart-empty"><i data-lucide="shopping-basket"></i><p>Tap a tea to add it to the order</p></div>`;
+    lucide.createIcons({nodes:[itemsEl]});
+    clearBtn.style.display='none';
+    confirmBtn.disabled=true;
+    updateCartTotals(0); return;
+  }
+  clearBtn.style.display='';
+  confirmBtn.disabled=false;
+  itemsEl.innerHTML=cart.map(item=>`
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <div class="cart-item-name" title="${item.name}">${item.name}</div>
+        <div class="cart-item-price">${fmt(item.price)} each</div>
+      </div>
+      <div class="cart-item-controls">
+        <button class="qty-btn" onclick="changeQty('${item.teaId}',-1)" aria-label="Decrease">−</button>
+        <span class="qty-display">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty('${item.teaId}',1)" aria-label="Increase">+</button>
+      </div>
+      <span class="cart-item-total">${fmt(item.lineTotal)}</span>
+      <button class="cart-remove" onclick="removeFromCart('${item.teaId}')" aria-label="Remove ${item.name}">
+        <i data-lucide="x"></i>
+      </button>
+    </div>`).join('');
+  lucide.createIcons({nodes:[itemsEl]});
+  const sub=cart.reduce((s,i)=>s+i.lineTotal,0);
+  updateCartTotals(sub);
+}
+
+function updateCartTotals(sub){
+  const gst=+(sub*0.05).toFixed(2);
+  const total=+(sub+gst).toFixed(2);
+  document.getElementById('cart-subtotal').textContent=fmt(sub);
+  document.getElementById('cart-gst').textContent=fmt(gst);
+  document.getElementById('cart-total').textContent=fmt(total);
+}
+
+function setPayMethod(m){
+  payMethod=m;
+  ['cash','card','tap'].forEach(x=>document.getElementById('pay-'+x).classList.toggle('active',x===m));
+}
+
+function confirmSale(){
+  if(!cart.length) return;
+  const sub=cart.reduce((s,i)=>s+i.lineTotal,0);
+  const gst=+(sub*0.05).toFixed(2);
+  const total=+(sub+gst).toFixed(2);
+  cart.forEach(item=>{ const tea=getTeaById(item.teaId); if(tea){ tea.stock=Math.max(0,tea.stock-item.qty); tea.lastSold=new Date().toISOString(); } });
+  const sale={id:'S'+String(2000+sales.length),date:new Date().toISOString(),items:cart.map(i=>({...i})),subtotal:+sub.toFixed(2),gst,total,payment:payMethod,status:'completed'};
+  sales.unshift(sale);
+  showReceipt(sale);
+  cart=[]; renderCart(); renderProducts();
+  toast('Sale confirmed — '+fmt(total),'success');
+}
+
+function showReceipt(sale){
+  const rows=sale.items.map(i=>`<div class="receipt-row"><span>${i.name} ×${i.qty}</span><span>${fmt(i.lineTotal)}</span></div>`).join('');
+  document.getElementById('receipt-content').innerHTML=`
+    <div class="receipt">
+      <div class="receipt-header">
+        <div style="font-family:serif;font-size:17px;font-weight:600;letter-spacing:.06em">🫖 Blue Teapot</div>
+        <div style="font-size:11px;color:#666">Tea &amp; Herb Company</div>
+        <div style="font-size:11px;color:#666">${fmtDate(sale.date)}</div>
+        <div style="font-size:11px;margin-top:4px">Sale #${sale.id}</div>
+      </div>
+      ${rows}
+      <hr class="receipt-divider">
+      <div class="receipt-row"><span>Subtotal</span><span>${fmt(sale.subtotal)}</span></div>
+      <div class="receipt-row"><span>GST (5%)</span><span>${fmt(sale.gst)}</span></div>
+      <hr class="receipt-divider">
+      <div class="receipt-row receipt-total"><span>TOTAL</span><span>${fmt(sale.total)}</span></div>
+      <hr class="receipt-divider">
+      <div style="text-align:center;margin-top:8px;font-size:11px;color:#666">
+        Payment: ${sale.payment.toUpperCase()}<br>
+        Thank you for your visit!
+      </div>
+    </div>`;
+  openModal('modal-receipt');
+}
+
+// ─── TEAS TABLE ────────────────────────────────────────────────────
+function renderTeasTable(){
+  const q=(document.getElementById('tea-search').value||'').toLowerCase();
+  const filtered=teas.filter(t=>!q||t.name.toLowerCase().includes(q)||t.type.toLowerCase().includes(q)||getSupplierName(t.supplierId).toLowerCase().includes(q)||t.origin.toLowerCase().includes(q));
+  const tbody=document.getElementById('teas-tbody');
+  if(!filtered.length){ tbody.innerHTML=`<tr><td colspan="9" style="text-align:center;padding:var(--space-8);color:var(--color-text-muted)">No teas found.</td></tr>`; return; }
+  tbody.innerHTML=filtered.map(t=>{
+    const low=t.stock>0&&t.stock<=t.reorder; const oos=t.stock<=0;
+    let badge=oos?`<span class="badge badge-red">Out of stock</span>`:low?`<span class="badge badge-gold">Low stock</span>`:`<span class="badge badge-green">In stock</span>`;
+    return `<tr>
+      <td><strong style="font-weight:500">${t.name}</strong>${t.notes?`<div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:2px;font-weight:300">${t.notes.length>60?t.notes.slice(0,60)+'…':t.notes}</div>`:''}
+      </td>
+      <td><span class="badge badge-muted">${t.type}</span></td>
+      <td style="font-size:var(--text-xs)">${getSupplierName(t.supplierId)}</td>
+      <td style="color:var(--color-text-muted);font-size:var(--text-xs)">${t.origin}</td>
+      <td style="font-size:var(--text-xs)">${t.package}</td>
+      <td><strong style="font-family:var(--font-display);font-size:1rem">${fmt(t.price)}</strong></td>
+      <td style="font-variant-numeric:tabular-nums">${t.stock} <span style="color:var(--color-text-faint);font-size:var(--text-xs)">(min ${t.reorder})</span></td>
+      <td>${badge}</td>
+      <td>
+        <div style="display:flex;gap:var(--space-2)">
+          <button class="btn btn-sm btn-secondary" onclick="openTeaModal('${t.id}')"><i data-lucide="pencil" style="width:12px;height:12px"></i> Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteTea('${t.id}')"><i data-lucide="trash-2" style="width:12px;height:12px"></i></button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  lucide.createIcons({nodes:[tbody]});
+}
+
+function openTeaModal(id){
+  document.getElementById('modal-tea-title').textContent=id?'Edit Tea':'Add Tea';
+  const sel=document.getElementById('t-supplier');
+  sel.innerHTML='<option value="">Select supplier…</option>'+suppliers.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+  if(id){
+    const t=getTeaById(id);
+    document.getElementById('tea-edit-id').value=id;
+    document.getElementById('t-name').value=t.name;
+    document.getElementById('t-type').value=t.type;
+    sel.value=t.supplierId;
+    document.getElementById('t-origin').value=t.origin;
+    document.getElementById('t-package').value=t.package;
+    document.getElementById('t-price').value=t.price;
+    document.getElementById('t-stock').value=t.stock;
+    document.getElementById('t-reorder').value=t.reorder;
+    document.getElementById('t-notes').value=t.notes;
+  } else {
+    document.getElementById('tea-edit-id').value='';
+    ['t-name','t-origin','t-package','t-price','t-stock','t-reorder','t-notes'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('t-type').value=''; sel.value='';
+  }
+  openModal('modal-tea');
+}
+
+function saveTea(){
+  const name=document.getElementById('t-name').value.trim();
+  const type=document.getElementById('t-type').value;
+  const supplierId=document.getElementById('t-supplier').value;
+  const price=parseFloat(document.getElementById('t-price').value);
+  const stock=parseInt(document.getElementById('t-stock').value)||0;
+  if(!name||!type||!supplierId||isNaN(price)){ toast('Please fill in required fields','error'); return; }
+  const editId=document.getElementById('tea-edit-id').value;
+  const data={name,type,supplierId,origin:document.getElementById('t-origin').value,package:document.getElementById('t-package').value,price:+price.toFixed(2),stock,reorder:parseInt(document.getElementById('t-reorder').value)||5,notes:document.getElementById('t-notes').value,lastSold:editId?getTeaById(editId).lastSold:null};
+  if(editId){ Object.assign(getTeaById(editId),data); toast('Tea updated','success'); }
+  else { teas.push({id:'t'+uid(),...data}); toast('Tea added','success'); }
+  closeModal('modal-tea'); renderTeasTable(); renderProducts(); buildTypeChips();
+}
+
+function deleteTea(id){
+  if(!confirm('Delete this tea from the catalogue?')) return;
+  teas=teas.filter(t=>t.id!==id);
+  renderTeasTable(); renderProducts(); buildTypeChips(); toast('Tea removed');
+}
+
+// ─── SUPPLIERS TABLE ───────────────────────────────────────────────
+function renderSuppliersTable(){
+  const q=(document.getElementById('supplier-search').value||'').toLowerCase();
+  const filtered=suppliers.filter(s=>!q||s.name.toLowerCase().includes(q)||s.country.toLowerCase().includes(q)||(s.contact||'').toLowerCase().includes(q));
+  const tbody=document.getElementById('suppliers-tbody');
+  if(!filtered.length){ tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:var(--space-8);color:var(--color-text-muted)">No suppliers found.</td></tr>`; return; }
+  tbody.innerHTML=filtered.map(s=>{
+    const teaCount=teas.filter(t=>t.supplierId===s.id).length;
+    return `<tr>
+      <td><strong style="font-weight:500">${s.name}</strong></td>
+      <td><span class="badge badge-muted">${s.country}</span></td>
+      <td><span style="font-size:var(--text-xs)">${s.contact||'—'}<br><span style="color:var(--color-text-muted)">${s.email||''}</span></span></td>
+      <td><span class="badge badge-primary">${teaCount} tea${teaCount!==1?'s':''}</span></td>
+      <td><span class="badge badge-muted">${s.currency}</span></td>
+      <td style="font-size:var(--text-xs)">${s.lead?s.lead+' days':'—'}</td>
+      <td>
+        <div style="display:flex;gap:var(--space-2)">
+          <button class="btn btn-sm btn-secondary" onclick="openSupplierModal('${s.id}')"><i data-lucide="pencil" style="width:12px;height:12px"></i> Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteSupplier('${s.id}')"><i data-lucide="trash-2" style="width:12px;height:12px"></i></button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  lucide.createIcons({nodes:[tbody]});
+}
+
+function openSupplierModal(id){
+  document.getElementById('modal-supplier-title').textContent=id?'Edit Supplier':'Add Supplier';
+  if(id){
+    const s=getSupplierById(id);
+    document.getElementById('supplier-edit-id').value=id;
+    document.getElementById('s-name').value=s.name;
+    document.getElementById('s-country').value=s.country;
+    document.getElementById('s-contact').value=s.contact||'';
+    document.getElementById('s-email').value=s.email||'';
+    document.getElementById('s-currency').value=s.currency||'CAD';
+    document.getElementById('s-lead').value=s.lead||'';
+    document.getElementById('s-notes').value=s.notes||'';
+  } else {
+    document.getElementById('supplier-edit-id').value='';
+    ['s-name','s-contact','s-email','s-notes'].forEach(f=>document.getElementById(f).value='');
+    document.getElementById('s-country').value=''; document.getElementById('s-currency').value='CAD'; document.getElementById('s-lead').value='';
+  }
+  openModal('modal-supplier');
+}
+
+function saveSupplier(){
+  const name=document.getElementById('s-name').value.trim();
+  const country=document.getElementById('s-country').value;
+  if(!name||!country){ toast('Name and country are required','error'); return; }
+  const editId=document.getElementById('supplier-edit-id').value;
+  const data={name,country,contact:document.getElementById('s-contact').value,email:document.getElementById('s-email').value,currency:document.getElementById('s-currency').value,lead:parseInt(document.getElementById('s-lead').value)||14,notes:document.getElementById('s-notes').value};
+  if(editId){ Object.assign(suppliers.find(s=>s.id===editId),data); toast('Supplier updated','success'); }
+  else { suppliers.push({id:'s'+uid(),...data}); toast('Supplier added','success'); }
+  closeModal('modal-supplier'); renderSuppliersTable();
+}
+
+function deleteSupplier(id){
+  const count=teas.filter(t=>t.supplierId===id).length;
+  if(count>0&&!confirm(`This supplier has ${count} tea(s) in the catalogue. Delete anyway?`)) return;
+  suppliers=suppliers.filter(s=>s.id!==id); renderSuppliersTable(); toast('Supplier removed');
+}
+
+// ─── SALES TABLE ───────────────────────────────────────────────────
+function renderSalesTable(){
+  const q=(document.getElementById('sales-search').value||'').toLowerCase();
+  const filter=document.getElementById('sales-filter').value;
+  const filtered=sales.filter(s=>{
+    const matchQ=!q||s.id.toLowerCase().includes(q)||s.payment.includes(q)||s.items.some(i=>i.name.toLowerCase().includes(q));
+    const matchF=filter==='all'||s.status===filter;
+    return matchQ&&matchF;
+  });
+  const tbody=document.getElementById('sales-tbody');
+  if(!filtered.length){ tbody.innerHTML=`<tr><td colspan="9" style="text-align:center;padding:var(--space-8);color:var(--color-text-muted)">No sales found.</td></tr>`; return; }
+  tbody.innerHTML=filtered.map(s=>{
+    const cancelled=s.status==='cancelled';
+    const itemSummary=s.items.map(i=>i.name+(i.qty>1?' ×'+i.qty:'')).join(', ');
+    return `<tr style="${cancelled?'opacity:.55':''}">
+      <td><code style="font-size:var(--text-xs);color:var(--color-text-muted)">${s.id}</code></td>
+      <td style="font-size:var(--text-xs);white-space:nowrap">${fmtDate(s.date)}</td>
+      <td style="font-size:var(--text-xs);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${itemSummary}">${itemSummary}</td>
+      <td style="font-variant-numeric:tabular-nums;font-size:var(--text-sm)">${fmt(s.subtotal)}</td>
+      <td style="font-variant-numeric:tabular-nums;font-size:var(--text-xs);color:var(--color-text-muted)">${fmt(s.gst)}</td>
+      <td style="font-variant-numeric:tabular-nums;font-weight:600;font-family:var(--font-display);font-size:1rem">${fmt(s.total)}</td>
+      <td><span class="badge badge-muted" style="text-transform:capitalize">${s.payment}</span></td>
+      <td>${cancelled?'<span class="badge badge-red">Cancelled</span>':'<span class="badge badge-green">Completed</span>'}</td>
+      <td>
+        <div style="display:flex;gap:var(--space-2)">
+          <button class="btn btn-sm btn-secondary" onclick="openSaleModal('${s.id}')"><i data-lucide="eye" style="width:12px;height:12px"></i></button>
+          ${!cancelled?`<button class="btn btn-sm btn-danger" onclick="cancelSale('${s.id}')"><i data-lucide="x" style="width:12px;height:12px"></i> Cancel</button>`:''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  lucide.createIcons({nodes:[tbody]});
+}
+
+function openSaleModal(id){
+  const s=sales.find(x=>x.id===id); if(!s) return;
+  document.getElementById('modal-sale-title').textContent='Sale '+s.id;
+  const rows=s.items.map(i=>`<tr><td>${i.name}</td><td style="text-align:center">${i.qty}</td><td style="text-align:right">${fmt(i.price)}</td><td style="text-align:right"><strong>${fmt(i.lineTotal)}</strong></td></tr>`).join('');
+  document.getElementById('modal-sale-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-bottom:var(--space-4)">
+      <div><div class="section-label" style="margin-bottom:4px">Date</div><div style="font-size:var(--text-sm)">${fmtDate(s.date)}</div></div>
+      <div><div class="section-label" style="margin-bottom:4px">Payment</div><div style="font-size:var(--text-sm);text-transform:capitalize">${s.payment}</div></div>
+      <div><div class="section-label" style="margin-bottom:4px">Status</div><div>${s.status==='cancelled'?'<span class="badge badge-red">Cancelled</span>':'<span class="badge badge-green">Completed</span>'}</div></div>
+      <div><div class="section-label" style="margin-bottom:4px">Total</div><div style="font-size:var(--text-lg);font-weight:600;font-family:var(--font-display);font-style:italic">${fmt(s.total)}</div></div>
+    </div>
+    <table style="font-size:var(--text-sm)">
+      <thead><tr style="border-bottom:1px solid var(--color-divider)">
+        <th style="text-align:left;padding:var(--space-2) 0">Item</th>
+        <th style="text-align:center;padding:var(--space-2) 0">Qty</th>
+        <th style="text-align:right;padding:var(--space-2) 0">Unit</th>
+        <th style="text-align:right;padding:var(--space-2) 0">Total</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot>
+        <tr><td colspan="4" style="padding-top:var(--space-2)"><hr style="border:none;border-top:1px solid var(--color-divider)"></td></tr>
+        <tr><td colspan="3" style="text-align:right;color:var(--color-text-muted);font-size:var(--text-xs)">Subtotal</td><td style="text-align:right">${fmt(s.subtotal)}</td></tr>
+        <tr><td colspan="3" style="text-align:right;color:var(--color-text-muted);font-size:var(--text-xs)">GST (5%)</td><td style="text-align:right">${fmt(s.gst)}</td></tr>
+        <tr><td colspan="3" style="text-align:right;font-weight:600">Total</td><td style="text-align:right;font-weight:600">${fmt(s.total)}</td></tr>
+      </tfoot>
+    </table>`;
+  const footer=document.getElementById('modal-sale-footer');
+  footer.innerHTML=`<button class="btn btn-secondary" onclick="closeModal('modal-sale')">Close</button>${s.status==='completed'?`<button class="btn btn-danger" onclick="cancelSale('${s.id}');closeModal('modal-sale')"><i data-lucide="ban"></i> Cancel Sale</button>`:''}`;
+  lucide.createIcons({nodes:[footer]});
+  openModal('modal-sale');
+}
+
+function cancelSale(id){
+  const s=sales.find(x=>x.id===id);
+  if(!s||s.status==='cancelled') return;
+  if(!confirm('Cancel this sale? Stock will be restored.')) return;
+  s.status='cancelled';
+  s.items.forEach(item=>{ const t=getTeaById(item.teaId); if(t) t.stock+=item.qty; });
+  renderSalesTable(); renderProducts(); toast('Sale cancelled — stock restored','warning');
+}
+
+// ─── ANALYTICS ────────────────────────────────────────────────────
+function setPeriod(days,btn){
+  analyticsPeriod=days;
+  document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAnalytics();
+}
+
+function getSalesInPeriod(days){
+  const cutoff=new Date(); cutoff.setDate(cutoff.getDate()-days);
+  return sales.filter(s=>s.status==='completed'&&new Date(s.date)>=cutoff);
+}
+
+function renderAnalytics(){
+  const periodSales=getSalesInPeriod(analyticsPeriod);
+  const totalRev=periodSales.reduce((s,x)=>s+x.total,0);
+  const totalTrans=periodSales.length;
+  const avgOrder=totalTrans>0?totalRev/totalTrans:0;
+  const totalUnits=periodSales.reduce((s,x)=>s+x.items.reduce((ss,i)=>ss+i.qty,0),0);
+  document.getElementById('analytics-kpis').innerHTML=`
+    <div class="kpi-card"><div class="kpi-label">Revenue</div><div class="kpi-value">${fmt(totalRev)}</div><div class="kpi-sub">Last ${analyticsPeriod} days</div></div>
+    <div class="kpi-card"><div class="kpi-label">Transactions</div><div class="kpi-value">${totalTrans}</div><div class="kpi-sub">Completed sales</div></div>
+    <div class="kpi-card"><div class="kpi-label">Avg Order</div><div class="kpi-value">${fmt(avgOrder)}</div><div class="kpi-sub">Per transaction</div></div>
+    <div class="kpi-card"><div class="kpi-label">Units Sold</div><div class="kpi-value">${totalUnits}</div><div class="kpi-sub">Packages sold</div></div>`;
+
+  const productSales={};
+  periodSales.forEach(s=>s.items.forEach(i=>{ if(!productSales[i.name]) productSales[i.name]={units:0,rev:0}; productSales[i.name].units+=i.qty; productSales[i.name].rev+=i.lineTotal; }));
+  const topProds=Object.entries(productSales).sort((a,b)=>b[1].units-a[1].units).slice(0,7);
+
+  const typeRev={};
+  periodSales.forEach(s=>s.items.forEach(i=>{ const t=getTeaById(i.teaId); const type=t?t.type:'Unknown'; typeRev[type]=(typeRev[type]||0)+i.lineTotal; }));
+
+  const dailyMap={};
+  periodSales.forEach(s=>{ const day=s.date.slice(0,10); dailyMap[day]=(dailyMap[day]||0)+s.total; });
+  const days=[]; const today=new Date();
+  for(let i=Math.min(analyticsPeriod,30)-1;i>=0;i--){ const d=new Date(today); d.setDate(d.getDate()-i); days.push(d.toISOString().slice(0,10)); }
+  const dailyLabels=days.map(d=>{ const [,m,dd]=d.split('-'); return m+'/'+dd; });
+  const dailyData=days.map(d=>dailyMap[d]||0);
+
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const gridColor=isDark?'rgba(255,255,255,0.06)':'rgba(42,38,32,0.06)';
+  const textColor=isDark?'#7a7469':'#7a7469';
+  const accentColor=isDark?'#7a9cba':'#4a6480';
+  const typeColors=['#4a6480','#5c7a6e','#9a7a2a','#9a6a1e','#3d6e50','#a04040','#6a5280','#da7101'];
+
+  Chart.defaults.color=textColor;
+  Chart.defaults.borderColor=gridColor;
+  Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
+  Chart.defaults.font.size=12;
+
+  function destroyChart(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
+
+  destroyChart('top');
+  if(topProds.length){
+    charts['top']=new Chart(document.getElementById('chart-top-products'),{
+      type:'bar',
+      data:{labels:topProds.map(([n])=>n.length>22?n.slice(0,22)+'…':n),datasets:[{label:'Units sold',data:topProds.map(([,v])=>v.units),backgroundColor:accentColor+'cc',borderRadius:3,borderSkipped:false}]},
+      options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor}},y:{grid:{display:false}}}}
+    });
+  }
+
+  destroyChart('type');
+  const typeEntries=Object.entries(typeRev).sort((a,b)=>b[1]-a[1]);
+  if(typeEntries.length){
+    charts['type']=new Chart(document.getElementById('chart-by-type'),{
+      type:'doughnut',
+      data:{labels:typeEntries.map(([k])=>k),datasets:[{data:typeEntries.map(([,v])=>+v.toFixed(2)),backgroundColor:typeColors,borderWidth:2,borderColor:isDark?'#1c1a16':'#faf9f6'}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right'}}}
+    });
+  }
+
+  destroyChart('daily');
+  charts['daily']=new Chart(document.getElementById('chart-daily'),{
+    type:'line',
+    data:{labels:dailyLabels,datasets:[{label:'Revenue',data:dailyData,borderColor:accentColor,backgroundColor:accentColor+'22',fill:true,tension:.35,pointRadius:3,pointHoverRadius:5}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{grid:{color:gridColor},ticks:{callback:v=>'$'+v.toFixed(0)}}}}
+  });
+
+  const now=new Date();
+  const agingData=teas.filter(t=>t.stock>0).map(t=>{ const last=t.lastSold?(now-new Date(t.lastSold))/(1000*60*60*24):999; return {name:t.name,days:Math.round(last),stock:t.stock}; }).sort((a,b)=>b.days-a.days).slice(0,8);
+  const maxDays=Math.max(...agingData.map(a=>a.days),1);
+  document.getElementById('aging-list').innerHTML=agingData.map(a=>{
+    const pct=Math.min(100,(a.days/maxDays)*100);
+    const cls=a.days>30?'danger':a.days>14?'warning':'';
+    return `<div class="aging-row">
+      <div class="aging-label" title="${a.name}">${a.name.length>22?a.name.slice(0,22)+'…':a.name}</div>
+      <div class="aging-bar-wrap"><div class="aging-bar ${cls}" style="width:${pct}%"></div></div>
+      <div class="aging-days">${a.days>990?'Never sold':a.days+'d ago'}</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  buildTypeChips();
+  renderProducts();
+});
+</script>
+</body>
+</html>
